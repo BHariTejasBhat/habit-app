@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Habit App — Travel Passport & Urge Surfer</title>
+  <script>tailwind_config = { darkMode: 'class' };</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f172a" />
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-100 antialiased">
+  <main id="app" class="max-w-4xl mx-auto pb-32">
+    <header class="p-4 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Habit App</h1>
+      <button id="urge-fab" class="w-36 flex items-center justify-center gap-2 px-3 py-2 rounded-full bg-teal-400 text-slate-900 font-semibold shadow-md focus:outline-none" aria-label="Urge Surfer">Urge Surfer</button>
+    </header>
+
+    <!-- Include integration fragment content by embedding file contents here for immediate use -->
+
+    <!-- PASSPORT + RELAPSE WIZARD FRAGMENT -->
+<section id="passport-section" class="px-4 py-6">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-semibold text-slate-100">Travel Passport</h2>
+    <p class="text-sm text-slate-300">Your collection of visited places</p>
+  </div>
+
+  <div id="passport-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4" aria-live="polite" aria-label="Passport collection"></div>
+</section>
+
+<section id="settings-section" class="px-4 py-6 border-t border-slate-800">
+  <h3 class="text-sm font-medium text-slate-200 mb-2">Settings</h3>
+  <div class="flex flex-col gap-2">
+    <button id="report-lapse-btn" class="self-start bg-slate-800/50 hover:bg-slate-700 text-slate-100 text-xs px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500/30" aria-haspopup="dialog" aria-controls="relapse-wizard" title="Log a layover (discreet)">I experienced a lapse</button>
+  </div>
+</section>
+
+<!-- RELAPSE WIZARD MODAL -->
+<div id="relapse-wizard" role="dialog" aria-modal="true" aria-labelledby="relapse-title" class="fixed inset-0 z-50 hidden">
+  <div id="relapse-backdrop" class="absolute inset-0 bg-slate-900/80"></div>
+  <div class="relative max-w-2xl mx-auto my-12 bg-slate-900 rounded-xl border border-slate-700 overflow-hidden shadow-xl">
+    <div class="p-6">
+      <h2 id="relapse-title" class="text-lg font-semibold text-slate-100">Log a Layover</h2>
+      <p class="text-sm text-slate-300 mt-1">A short, clinical reflection to learn from what happened — no judgment.</p>
+
+      <form id="relapse-form" class="mt-6 space-y-4" novalidate>
+        <fieldset data-step="1" class="relapse-step" aria-hidden="false">
+          <legend class="sr-only">Affective State</legend>
+          <p class="text-sm text-slate-200 mb-3">Healing is a nonlinear journey. Which emotion was dominant right before the detour?</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Hungry">Hungry</button>
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Angry">Angry</button>
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Lonely">Lonely</button>
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Tired">Tired</button>
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Stressed">Stressed</button>
+            <button type="button" class="affect-btn px-3 py-2 rounded bg-slate-800 text-slate-100 text-sm hover:bg-slate-700 focus:outline-none" data-value="Other">Other</button>
+          </div>
+          <input type="hidden" name="affect" id="affect-input" />
+        </fieldset>
+
+        <fieldset data-step="2" class="relapse-step hidden" aria-hidden="true">
+          <legend class="sr-only">Context</legend>
+          <p class="text-sm text-slate-200 mb-3">Where were you physically located?</p>
+          <input id="context-input" name="context" type="text" class="w-full px-3 py-2 rounded bg-slate-800 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30" placeholder="e.g., At home, near a friend, walking past a shop" />
+        </fieldset>
+
+        <fieldset data-step="3" class="relapse-step hidden" aria-hidden="true">
+          <legend class="sr-only">Restructuring</legend>
+          <p class="text-sm text-slate-200 mb-3">What is one specific action you can take differently if this exact situation arises again?</p>
+          <textarea id="action-input" name="action" rows="4" class="w-full px-3 py-2 rounded bg-slate-800 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30" placeholder="I will..."></textarea>
+        </fieldset>
+
+        <div id="relapse-confirmation" class="hidden">
+          <p class="text-sm text-slate-200 mb-3">Your immediate streak will be reset, but your Passport and accumulated experiences remain permanently yours. The journey continues tomorrow.</p>
+          <div class="flex items-center justify-center gap-3">
+            <button id="relapse-undo" class="text-sm bg-slate-700 hover:bg-slate-600 text-slate-100 px-3 py-2 rounded">Undo (10s)</button>
+            <button id="self-compassion-btn" class="text-sm bg-teal-500 hover:bg-teal-400 text-slate-900 px-3 py-2 rounded">Add a self-compassion note</button>
+          </div>
+          <p id="undo-feedback" class="text-xs text-slate-400 mt-2 hidden">Streak restored.</p>
+        </div>
+
+        <div class="flex items-center justify-between mt-4">
+          <div>
+            <button type="button" id="relapse-back" class="text-sm text-slate-300 px-3 py-2 rounded hover:bg-slate-800 focus:outline-none hidden">Back</button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" id="relapse-cancel" class="text-sm text-slate-300 px-3 py-2 rounded hover:bg-slate-800 focus:outline-none">Cancel</button>
+            <button type="button" id="relapse-next" class="text-sm bg-teal-500 hover:bg-teal-400 text-slate-900 px-4 py-2 rounded focus:outline-none">Next</button>
+            <button type="submit" id="relapse-submit" class="text-sm bg-teal-600 hover:bg-teal-500 text-slate-900 px-4 py-2 rounded hidden">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+    <!-- Urge Surfer modal fragment -->
+<div id="urge-modal" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+  <div id="urge-backdrop" class="absolute inset-0 bg-gradient-to-b from-slate-900 to-indigo-950/90 opacity-0 transition-opacity duration-400" aria-hidden="true"></div>
+  <div id="urge-panel" class="absolute inset-0 transform translate-y-full transition-transform duration-700 ease-out" role="dialog" aria-modal="true" aria-label="Urge Surfer breathing exercise">
+    <div class="min-h-screen flex flex-col items-center justify-center px-6 py-8">
+      <div class="w-full max-w-md mx-auto flex flex-col items-center">
+        <div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="breathGrad" x1="0" x2="1">
+                <stop offset="0%" stop-color="#0f172a" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.08"/>
+              </linearGradient>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="100" cy="100" r="70" fill="url(#breathGrad)" class="breath-anchor-ring" filter="url(#softGlow)"></circle>
+            <circle cx="100" cy="100" r="52" fill="rgba(14, 17, 24, 0.45)" class="breath-anchor-core"></circle>
+
+            <text id="inhale-text" x="100" y="100" text-anchor="middle" dominant-baseline="middle" class="text-xs text-slate-100 inhale-phase" style="font-family: ui-sans-serif, system-ui, -apple-system;">Inhale — 4s</text>
+            <text id="hold-text" x="100" y="100" text-anchor="middle" dominant-baseline="middle" class="text-xs text-slate-100 hold-phase" style="font-family: ui-sans-serif, system-ui, -apple-system;">Hold — 2s</text>
+            <text id="exhale-text" x="100" y="100" text-anchor="middle" dominant-baseline="middle" class="text-xs text-slate-100 exhale-phase" style="font-family: ui-sans-serif, system-ui, -apple-system;">Exhale — 6s</text>
+          </svg>
+
+        </div>
+
+        <div id="defusion" class="mt-6 max-w-lg text-center">
+          <p id="defusion-text" class="text-sm text-slate-200/90 leading-relaxed">This urge is a wave; it will peak and break.</p>
+        </div>
+
+      </div>
+
+      <div class="mt-8 w-full max-w-md flex items-center justify-center">
+        <button id="urge-exit" class="opacity-50 text-xs text-slate-200 px-4 py-2 rounded focus:outline-none" aria-label="Exit Urge Surfer (discouraged)">Exit Exercise</button>
+      </div>
+    </div>
+
+    <div id="urge-success" class="absolute inset-0 hidden min-h-screen flex items-center justify-center px-6 py-8">
+      <div class="w-full max-w-md bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center">
+        <h2 class="text-lg font-semibold text-slate-100 mb-3">You successfully surfed the wave</h2>
+        <p class="text-sm text-slate-300 mb-4">What triggered this urge?</p>
+
+        <div id="trigger-grid" class="grid grid-cols-2 gap-3">
+          <button class="trigger-btn px-4 py-3 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm" data-trigger="Boredom">Boredom</button>
+          <button class="trigger-btn px-4 py-3 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm" data-trigger="Stress">Stress</button>
+          <button class="trigger-btn px-4 py-3 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm" data-trigger="Anxiety">Anxiety</button>
+          <button class="trigger-btn px-4 py-3 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm" data-trigger="Accidental Exposure">Accidental Exposure</button>
+        </div>
+
+        <p id="ema-thanks" class="mt-4 text-sm text-slate-400 hidden">Thanks — your response is saved.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <!-- Load modules -->
+  <script>
+    // Register Service Worker for PWA installability and offline support
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        console.info('Service Worker registered:', reg.scope);
+      }).catch(err => {
+        console.warn('Service Worker registration failed:', err);
+      });
+    }
+  </script>
+  <script type="module" src="./urge-surfer.js"></script>
+  <script src="./passport-and-relapse.js"></script>
+</body>
+</html>
